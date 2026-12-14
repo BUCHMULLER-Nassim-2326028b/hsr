@@ -3,7 +3,7 @@ const requests = document.querySelector("#requests");
 
 async function refreshRequests() {
   try {
-    const response = await fetch("/diagnostic/requetes");
+    const response = await fetch("/diagnostic/requests");
     const entries = await response.json();
     const seen = new Set();
     const items = [];
@@ -35,7 +35,7 @@ async function startPlayer() {
   document.querySelector("#player").append(player);
   const response = await fetch("/diagnostic/config");
   if (!response.ok) {
-    throw new Error(`Configuration locale indisponible (${response.status})`);
+    throw new Error(`Local configuration unavailable (${response.status})`);
   }
   const config = await response.json();
   await player.ruffle().load({
@@ -44,7 +44,7 @@ async function startPlayer() {
     unmuteOverlay: "hidden",
     allowNetworking: "internal",
   });
-  statusLine.textContent = "Ruffle a ouvert le SWF. Les chargements suivants apparaissent sous le lecteur.";
+  statusLine.textContent = "Ruffle opened the SWF. File requests appear below the player.";
 }
 
 startPlayer().catch((error) => {

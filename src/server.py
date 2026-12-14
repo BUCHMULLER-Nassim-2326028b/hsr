@@ -83,7 +83,7 @@ class ReplayHandler(SimpleHTTPRequestHandler):
             body = self.server.asset_metadata
         elif path == "/diagnostic/config":
             body = json.dumps(player_config(self.server.origin)).encode()
-        elif path == "/diagnostic/requetes":
+        elif path == "/diagnostic/requests":
             with self.server.requests_lock:
                 body = json.dumps(list(self.server.requests)).encode()
         else:
@@ -120,6 +120,12 @@ def launch_desktop(server):
     config = player_config(server.origin)
     state = ROOT / "state" / "ruffle"
     state.mkdir(parents=True, exist_ok=True)
+    preferences = state / "preferences.toml"
+    try:
+        with preferences.open("x", encoding="utf-8") as file:
+            file.write('language = "en-US"\n')
+    except FileExistsError:
+        pass
     command = [
         str(RUFFLE_WINDOWS / "ruffle.exe"),
         "--config", str(state),
@@ -139,7 +145,7 @@ def launch_desktop(server):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Lecture locale de l'archive Flash Happy Studio.")
+    parser = argparse.ArgumentParser(description="Run the local Happy Studio Flash archive.")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--desktop", action="store_true")
     modes.add_argument("--no-browser", action="store_true")
@@ -156,7 +162,7 @@ def main():
         required_files.append(RUNTIMES / "web" / "ruffle.js")
     for path in required_files:
         if not path.is_file():
-            parser.error(f"Fichier absent : {path.relative_to(ROOT)}")
+            parser.error(f"Missing file: {path.relative_to(ROOT)}")
 
     try:
         with ReplayServer(0 if options.desktop else options.port) as server:
