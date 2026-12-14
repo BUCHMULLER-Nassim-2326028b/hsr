@@ -1,23 +1,22 @@
-import argparse
 import io
 import json
-import subprocess
-import webbrowser
 from collections import deque
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from threading import Lock, Thread
+from threading import Lock
 from urllib.parse import urlsplit
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 WEB = ROOT / "web"
 ASSETS = ROOT / "assets"
-CAPTURES = ASSETS / "captures"
-SESSION = CAPTURES / "2015-08-20"
-RUNTIMES = ROOT / "runtimes"
-RUFFLE_WINDOWS = RUNTIMES / "windows"
+ARCHIVE = ASSETS / "archive" / "2015-08-20"
+CDN = ARCHIVE / "cdn"
+RUFFLE = ROOT / "vendor" / "ruffle"
+
+ASSET_METADATA = CDN / "json" / "asset_metadata.json"
+GAME_DATA = ARCHIVE / "GameData.json"
 COMPAT_SWFS = {
     "happy_studio_login_framework_lite.swf",
     "happy_studio_login_framework_core.swf",
@@ -50,7 +49,7 @@ class ReplayServer(ThreadingHTTPServer):
     def __init__(self, port):
         self.requests = deque(maxlen=150)
         self.requests_lock = Lock()
-        metadata = (SESSION / "json" / "asset_metadata.json").read_bytes()
+        metadata = ASSET_METADATA.read_bytes()
         super().__init__(("127.0.0.1", port), partial(ReplayHandler, directory=WEB))
         self.origin = f"http://127.0.0.1:{self.server_port}"
         self.asset_metadata = metadata.replace(ORIGINAL_ASSET_ORIGIN, self.origin.encode("ascii"))
@@ -67,18 +66,18 @@ class ReplayHandler(SimpleHTTPRequestHandler):
 
         directory = relative.parts[0]
         if directory == "ruffle":
-            return str((RUNTIMES / "web").joinpath(*relative.parts[1:]))
+            return str((RUFFLE / "web").joinpath(*relative.parts[1:]))
         if directory in ASSET_DIRECTORIES:
             if len(relative.parts) == 2 and directory == "swf" and relative.name in COMPAT_SWFS:
-                return str(ASSETS / "compat" / relative.name)
-            captured_path = SESSION / relative
+                return str(ASSETS / "patched" / relative.name)
+            captured_path = CDN / relative
             return str(captured_path if captured_path.is_file() else ASSETS / "base" / relative)
         return str(web_path)
 
     def send_head(self):
         path = urlsplit(self.path).path
         if path == "/services/FlashInit/GameData":
-            body = (CAPTURES / "GameData-2015-08-20.json").read_bytes()
+            body = GAME_DATA.read_bytes()
         elif path == "/json/asset_metadata.json":
             body = self.server.asset_metadata
         elif path == "/diagnostic/config":
@@ -114,69 +113,3 @@ class ReplayHandler(SimpleHTTPRequestHandler):
         )
         self.send_header("Cache-Control", "no-store")
         super().end_headers()
-
-
-def launch_desktop(server):
-    config = player_config(server.origin)
-    state = ROOT / "state" / "ruffle"
-    state.mkdir(parents=True, exist_ok=True)
-    preferences = state / "preferences.toml"
-    try:
-        with preferences.open("x", encoding="utf-8") as file:
-            file.write('language = "en-US"\n')
-    except FileExistsError:
-        pass
-    command = [
-        str(RUFFLE_WINDOWS / "ruffle.exe"),
-        "--config", str(state),
-        "--tcp-connections", "deny",
-        "--open-url-mode", "deny",
-        "--max-execution-duration", "45",
-        *[f"-P{key}={value}" for key, value in config["parameters"].items()],
-        server.origin + config["url"],
-    ]
-    thread = Thread(target=server.serve_forever, daemon=True)
-    thread.start()
-    try:
-        return subprocess.run(command, cwd=RUFFLE_WINDOWS).returncode
-    finally:
-        server.shutdown()
-        thread.join()
-
-
-def main():
-    parser = argparse.ArgumentParser(description="Run the local Happy Studio Flash archive.")
-    modes = parser.add_mutually_exclusive_group()
-    modes.add_argument("--desktop", action="store_true")
-    modes.add_argument("--no-browser", action="store_true")
-    parser.add_argument("--port", type=int, default=8765)
-    options = parser.parse_args()
-    required_files = [
-        SESSION / "json" / "asset_metadata.json",
-        CAPTURES / "GameData-2015-08-20.json",
-        *(ASSETS / "compat" / name for name in sorted(COMPAT_SWFS)),
-    ]
-    if options.desktop:
-        required_files.append(RUFFLE_WINDOWS / "ruffle.exe")
-    elif not options.no_browser:
-        required_files.append(RUNTIMES / "web" / "ruffle.js")
-    for path in required_files:
-        if not path.is_file():
-            parser.error(f"Missing file: {path.relative_to(ROOT)}")
-
-    try:
-        with ReplayServer(0 if options.desktop else options.port) as server:
-            print(f"Happy Studio · {server.origin}/", flush=True)
-            print("Ctrl+C pour arrêter le serveur.", flush=True)
-            if options.desktop:
-                return launch_desktop(server)
-            if not options.no_browser:
-                webbrowser.open(server.origin + "/")
-            server.serve_forever()
-    except KeyboardInterrupt:
-        return 0
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

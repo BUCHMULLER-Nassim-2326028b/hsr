@@ -1,27 +1,33 @@
 # Happy Studio
 
-A local archive of the 2015 Flash client. The Windows launcher loads the original welcome scene, login area, and email form using preserved assets and an archived startup response.
+Local archive of the 2015 Flash client. The Windows player reaches the original email form using preserved assets and the archived startup response.
 
-## Getting started
+## Run
 
-1. Double-click [Launch Happy Studio.cmd](./Launch%20Happy%20Studio.cmd). It uses Python 3 and the bundled Ruffle Windows player.
-2. Wait for the email screen. The console logs requested files and their HTTP status codes. The local server stops when Ruffle closes.
+- [play.cmd](./play.cmd) launches Ruffle Desktop. Use this to reach the login screen.
+- [web.cmd](./web.cmd) opens the browser player and request log at `127.0.0.1:8765`.
 
-[Browser Diagnostics.cmd](./Browser%20Diagnostics.cmd) opens the browser player and its request log at `127.0.0.1:8765`. The Windows player is the verified way to reach the email form.
+Both launchers use Python 3 and the copies of Ruffle in `vendor/ruffle/`. The desktop launcher stops the local server when Ruffle closes.
 
-## Project layout
+## Development
+
+From PowerShell in the project root:
+
+```powershell
+cd src
+python -m happystudio play
+python -m happystudio web --no-browser --port 8765
+```
 
 | Path | Contents |
 | --- | --- |
-| `src/` | Local HTTP server and Ruffle Windows launcher |
+| `src/happystudio/` | CLI, local HTTP server, and desktop player integration |
 | `web/` | Browser player and request log |
-| `assets/base/` | SWF and JSON files from the original backup |
-| `assets/captures/` | Archived files and responses preserved byte for byte |
-| `assets/compat/` | Two SWF files with Ruffle compatibility fixes |
-| `runtimes/` | Ruffle Windows and Ruffle Web, with their licenses |
-| `state/` | Local Ruffle profile, created on first launch with English as the default language |
+| `assets/base/` | Files from the backup |
+| `assets/archive/2015-08-20/` | Archived startup response and matching CDN files |
+| `assets/patched/` | SWF copies with Ruffle compatibility fixes |
+| `vendor/ruffle/` | Desktop and web builds of Ruffle, with licenses |
+| `state/ruffle/` | Local player preferences |
+| `docs/` | [Architecture](./docs/architecture.md) and [capture checksums](./docs/captures-2015-08-20.json) |
 
-Git tracks source code, launchers, and documentation. To move a working installation to another computer, include the local `assets/` and `runtimes/` directories.
-
-- [Client architecture and current limitations](./docs/architecture.md)
-- [Capture index and file checksums](./docs/captures-2015-08-20.json)
+A Git checkout contains the source and documentation. To move a working installation, copy `assets/` and `vendor/` as well.

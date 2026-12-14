@@ -2,12 +2,12 @@
 
 ## From launch to the email form
 
-1. The Windows launcher starts a loopback HTTP server and opens `happy_studio_login_framework_lite.swf` in Ruffle. The launch parameters tell Flash where to find SWF files, JSON data, and the original web service routes. The client uses the English locale for Malta, matching the archived session.
+1. `play.cmd` starts a loopback HTTP server and opens `happy_studio_login_framework_lite.swf` in Ruffle. The launch parameters tell Flash where to find SWF files, JSON data, and the original web service routes. The client uses the English locale for Malta, matching the archived session.
 2. The lite SWF reads the asset catalog, then loads its preloader assets and `framework_core.swf`. The local server serves those files. When it returns the asset catalog, it rewrites the original CDN URL to the local server address.
 3. The core reads the configuration and loads its initial dependencies. It also calls `FlashInit/GameData`. The server replays the public response archived on August 20, 2015 at 18:38:42 UTC. That response contains country and language options, game settings, inventory definitions, and visual effect definitions.
 4. The client loads the fonts, localized text, and `LoginArea.sea` scene. It opens the login area and requests `view_emailinput.swf`, the original email form.
 
-The CDN capture of that startup sequence supplied 15 files that were missing from the backup or differed from its copies. The archived `happy_studio_config.json` and `core_dependencies.json` describe the assets used by the August 2015 client. The original captured bytes are stored in `assets/captures/`. The [capture index](./captures-2015-08-20.json) records the URLs, timestamps, and SHA-1 checksums of the 15 files. The SHA-256 checksum of `GameData-2015-08-20.json` is `d48f0b8184a93d37f75b5aa23be1161ef69d58686055d8cb682f2a9f7000539f`.
+The CDN capture of that startup sequence supplied 15 files that were missing from the backup or differed from its copies. The archived `happy_studio_config.json` and `core_dependencies.json` describe the assets used by the August 2015 client. The original CDN files are stored in `assets/archive/2015-08-20/cdn/`. The server uses those files first and falls back to `assets/base/` for files the backup already contains. The [capture index](./captures-2015-08-20.json) records the URLs, timestamps, and SHA-1 checksums of the 15 files. The SHA-256 checksum of `assets/archive/2015-08-20/GameData.json` is `d48f0b8184a93d37f75b5aa23be1161ef69d58686055d8cb682f2a9f7000539f`.
 
 ## What happened after entering an email address
 
