@@ -5,7 +5,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Lock
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -75,9 +75,16 @@ class ReplayHandler(SimpleHTTPRequestHandler):
         return str(web_path)
 
     def send_head(self):
-        path = urlsplit(self.path).path
+        request = urlsplit(self.path)
+        path = request.path
         if path == "/services/FlashInit/GameData":
             body = GAME_DATA.read_bytes()
+        elif path == "/services/user/children":
+            # Exercise the email form with an empty result for a fictional address.
+            if parse_qs(request.query, keep_blank_values=True).get("email") != ["test@example.com"]:
+                self.send_error(404)
+                return None
+            body = b'{"users":[],"status":{"code":0,"message":"OK"}}'
         elif path == "/json/asset_metadata.json":
             body = self.server.asset_metadata
         elif path == "/diagnostic/config":
