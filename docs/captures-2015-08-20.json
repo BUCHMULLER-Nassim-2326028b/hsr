@@ -1,0 +1,77 @@
+{
+  "3d/particles/particleAnimations.json": {
+    "capture": "20150820183937",
+    "original_url": "http://cdn02flash01.happystudio.com/3d/particles/particleAnimations.json?cb=1440095975434",
+    "sha1_base32": "API7VGEUTBHHXMQ2DQZ7MM6EIXKH3LEI"
+  },
+  "3d/zones/LoginArea/LoginArea.sea": {
+    "capture": "20150820183855",
+    "original_url": "http://cdn02flash01.happystudio.com/3d/zones/LoginArea/LoginArea.sea?cb=1440095933141",
+    "sha1_base32": "ZJAW6HNO6CTZQJXY3F7A3I5IMILM3B6Z"
+  },
+  "3d/zones/portofquests/Sky.sea": {
+    "capture": "20150820183937",
+    "original_url": "http://cdn02flash01.happystudio.com/3d/zones/portofquests/Sky.sea?cb=1440095975574",
+    "sha1_base32": "GLEQFOM5NRAM6YN27C2SZAYIQMNJGKXG"
+  },
+  "json/asset_metadata.json": {
+    "capture": "20150820184055",
+    "original_url": "http://cdn02flash01.happystudio.com/json/asset_metadata.json?cb=1440096053162",
+    "sha1_base32": "KHRTNRLAJ6ALIF3DOL5LXQK4OFHS4U7P"
+  },
+  "json/core_dependencies.json": {
+    "capture": "20150820183841",
+    "original_url": "http://cdn02flash01.happystudio.com/json/core_dependencies.json?cb=1440095920011",
+    "sha1_base32": "V3ZGSV7MR2XMQPN2LMVSBERVYJR4P5YF"
+  },
+  "json/debug_help_config.json": {
+    "capture": "20150820183852",
+    "original_url": "http://cdn02flash01.happystudio.com/json/debug_help_config.json?cb=1440095930951",
+    "sha1_base32": "57RDKAF7E56EQ2SNOGVZAYZF4BCIRAWI"
+  },
+  "json/happy_studio_config.json": {
+    "capture": "20150820183839",
+    "original_url": "http://cdn02flash01.happystudio.com/json/happy_studio_config.json?cb=1440095916911",
+    "sha1_base32": "IMSNFWQIDHXFV4E2TC37M5PT7H6RQ3RW"
+  },
+  "json/templates/templates.json": {
+    "capture": "20150820183855",
+    "original_url": "http://cdn02flash01.happystudio.com/json/templates/templates.json?cb=1440095933141",
+    "sha1_base32": "2GW2RAQV5NQ2V23SO3LFALU4M6SWJSNA"
+  },
+  "json/zones/Login_Area.json": {
+    "capture": "20150820183935",
+    "original_url": "http://cdn02flash01.happystudio.com/json/zones/Login_Area.json?cb=1440095973474",
+    "sha1_base32": "C7KLGBSRA7G2KLMN5BYWHECYMGQQUV5X"
+  },
+  "swf/happy_studio_login_framework_core.swf": {
+    "capture": "20150820183824",
+    "original_url": "http://cdn02flash01.happystudio.com/swf/happy_studio_login_framework_core.swf?cb=1440095902888",
+    "sha1_base32": "O4YJ3F3XA2CODEZUWAYUIDYZTMU2HA4L"
+  },
+  "swf/loading/loading_progress.swf": {
+    "capture": "20150820183841",
+    "original_url": "http://cdn02flash01.happystudio.com/swf/loading/loading_progress.swf?cb=1440095920001",
+    "sha1_base32": "TFXDFITOOJB7AA64HDIYYUENFYZAJNUN"
+  },
+  "swf/loading/loading_spinner.swf": {
+    "capture": "20150820183842",
+    "original_url": "http://cdn02flash01.happystudio.com/swf/loading/loading_spinner.swf?cb=1440095920011",
+    "sha1_base32": "6VQYIZDRW2FCRMRYUYN5T7BLS2RY5HVK"
+  },
+  "swf/views/shell/shell_core.swf": {
+    "capture": "20150820183841",
+    "original_url": "http://cdn02flash01.happystudio.com/swf/views/shell/shell_core.swf?cb=1440095920001",
+    "sha1_base32": "WFAYED2KQ565MPWJ37PQXMXG4QY2FRZ3"
+  },
+  "xml/copy/FlashCopy.en-mt.xml": {
+    "capture": "20150820183907",
+    "original_url": "http://cdn02flash01.happystudio.com/xml/copy/FlashCopy.en-mt.xml?cb=1440095946134",
+    "sha1_base32": "H4KWKG3VOAWMCNIKLZ5CLP332XTEVP5I"
+  },
+  "xml/copy/metadata/happy_studio_metadata.en.xml": {
+    "capture": "20150820183932",
+    "original_url": "http://cdn02flash01.happystudio.com/xml/copy/metadata/happy_studio_metadata.en.xml?cb=1440095971104",
+    "sha1_base32": "MI3C4U4GVGYBMT3GL7OA5OJHUM46FDNK"
+  }
+}
